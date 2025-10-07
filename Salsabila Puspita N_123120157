@@ -1,0 +1,66 @@
+filepath = "/content/contohfile.txt"
+
+f = open(filepath, "r")
+isi = f.read()
+f.close()
+
+with open(filepath, "r") as f:
+    print(f.read())
+
+with open("/content/test_file.txt", "w") as f:
+    f.write("loremipsum. \n")
+    f.write("loremipsum baris 2 \n")
+
+with open("/content/test_file2.txt", "w") as f:
+    for x in range(15):
+        y = x**2 + 2
+        f.write(f"{x} {y} \n")
+
+with open("/content/test_file2.txt", "r") as f:
+    print(f.read())
+
+import csv
+
+with open("data.csv", "w") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Nama", "Usia", "Kota"])
+    writer.writerow(["Salsa", "20", "Lampung"])
+    writer.writerow(["Dito", "32", "Solo"])
+
+with open("data.csv", "r") as f:
+    reade = csv.reader(f)
+    for row in reade:
+        print(row)
+
+data = {
+    "Nama": "Salsa",
+    "Usia": 20,
+    "Prodi": "Teknik Geofisika"
+}
+
+import json
+
+with open("data.json", "w") as f:
+    json.dump(data, f)
+
+data = bytes([120, 3, 225, 0, 100])
+
+with open("data.bin", "wb") as f:
+    f.write(data)
+
+# Membaca data biner
+with open("data.bin", "rb") as f:
+    isi = f.read()
+    print(list(isi))
+
+print("eksekusi pertama")
+
+try:
+    x = 10.0 / 2
+    print("hasil x", x)
+except:
+    print("Tidak bisa dibagi nol")
+finally:
+    print("semua eksekusi berhasil")
+
+print("eksekusi kedua")  # Fixed line
